@@ -1,6 +1,7 @@
 import { Routes, Route, Link } from 'react-router-dom';
 import Home from './pages/Home';
 import LatestNews from './pages/LatestNews';
+import ApiExplorer from './pages/ApiExplorer';
 
 export default function App() {
   return (
@@ -12,12 +13,14 @@ export default function App() {
           <div className="nav-links">
             <Link to="/">Home</Link>
             <Link to="/latest">Latest News</Link>
+            <Link to="/explore">API Explorer</Link>
           </div>
         </div>
       </nav>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/latest" element={<LatestNews />} />
+        <Route path="/explore" element={<ApiExplorer />} />
       </Routes>
       <footer className="footer">
         <p>NASA News Portal — Built with Vite + React. Not an official NASA site.</p>
