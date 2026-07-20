@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Space Updates & Discoveries — July 2026 Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-deep: #070913;
+            --bg-card: rgba(18, 24, 43, 0.7);
+            --bg-card-hover: rgba(26, 35, 63, 0.85);
+            --border-glow: rgba(56, 189, 248, 0.25);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-cyan: #38bdf8;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-pink: #ec4899;
+            --accent-gold: #f59e0b;
+            --accent-emerald: #10b981;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Starry background effect */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 40px 70px, rgba(56,189,248,0.8), rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 90px 40px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 160px 120px, rgba(139,92,246,0.8), rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 200px 200px, #ffffff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 300px 300px;
+            opacity: 0.6;
+        }
+
+        .nebula {
+            position: fixed;
+            top: -20%;
+            right: -10%;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, rgba(59, 130, 246, 0.05) 50%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .nebula-2 {
+            position: fixed;
+            bottom: -20%C;
+            left: -10%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, rgba(236, 72, 153, 0.04) 50%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .badge-live {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .badge-live::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background-color: #34d399;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #34d399;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffffff 30%, #38bdf8 70%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 650px;
+            line-height: 1.6;
+        }
+
+        /* Controls / Filters & Search */
+        .controls-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            padding: 0.65rem 1.25rem;
+            border-radius: 12px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-main);
+            border-color: rgba(56, 189, 248, 0.4);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.35);
+        }
+
+        .search-box {
+            position: relative;
+            min-width: 280px;
+        }
+
+        .search-box input {
+            width: 100%;
+            background: rgba(18, 24, 43, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 0.75rem 1rem 0.75rem 2.75rem;
+            border-radius: 12px;
+            color: white;
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        /* News Grid */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            .controls-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .search-box {
+                width: 100%;
+            }
+        }
+
+        .news-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(16px);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .news-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            opacity: 0.7;
+            transition: var(--transition);
+        }
+
+        .news-card:hover {
+            transform: translateY(-6px);
+            background: var(--bg-card-hover);
+            border-color: rgba(56, 189, 248, 0.35);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(56, 189, 248, 0.1);
+        }
+
+        .news-card:hover::before {
+            opacity: 1;
+            height: 4px;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .category-tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 5px 12px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tag-planetary { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3); }
+        .tag-jwst { background: rgba(139, 92, 246, 0.15); color: #c084fc; border: 1px solid rgba(139, 92, 246, 0.3); }
+        .tag-spaceflight { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+        .tag-moon { background: rgba(236, 72, 153, 0.15); color: #f472b6; border: 1px solid rgba(236, 72, 153, 0.3); }
+
+        .date-tag {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .card-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .card-summary {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-highlights {
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .card-highlights ul {
+            list-style: none;
+        }
+
+        .card-highlights li {
+            font-size: 0.88rem;
+            color: #cbd5e1;
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1.25rem;
+        }
+
+        .card-highlights li:last-child {
+            margin-bottom: 0;
+        }
+
+        .card-highlights li::before {
+            content: '•';
+            color: var(--accent-cyan);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .source-badge {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .source-badge i {
+            color: var(--accent-cyan);
+        }
+
+        .action-link {
+            background: transparent;
+            border: none;
+            color: var(--accent-cyan);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+
+        .action-link:hover {
+            color: #7dd3fc;
+            gap: 10px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer span {
+            color: var(--accent-cyan);
+            font-weight: 600;
+        }
+
+        /* No Results State */
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 4rem;
+            background: var(--bg-card);
+            border-radius: 20px;
+            border: 1px dashed rgba(255, 255, 255, 0.15);
+            display: none;
+        }
+
+        .no-results i {
+            font-size: 3rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .no-results h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .no-results p {
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="nebula"></div>
+    <div class="nebula-2"></div>
+
+    <div class="container">
+        <header>
+            <div class="badge-live">
+                <i class="fa-solid fa-satellite-dish"></i> Live Space Intelligence Feed — July 20, 2026
+            </div>
+            <h1>Latest Space Updates & Discoveries</h1>
+            <p class="subtitle">Tracking groundbreaking developments in planetary science, deep-space telescopes, spaceflight operations, and lunar exploration.</p>
+        </header>
+
+        <div class="controls-bar">
+            <div class="filter-tabs">
+                <button class="tab-btn active" data-filter="all">All Updates</button>
+                <button class="tab-btn" data-filter="planetary">Planetary & Asteroids</button>
+                <button class="tab-btn" data-filter="jwst">Deep Space & JWST</button>
+                <button class="tab-btn" data-filter="spaceflight">Spaceflight & Missions</button>
+                <button class="tab-btn" data-filter="moon">Moon & Mars Tech</button>
+            </div>
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Search updates (e.g. Mars, Webb, Tianwen)...">
+            </div>
+        </div>
+
+        <div class="news-grid" id="newsGrid">
+            <!-- Card 1 -->
+            <div class="news-card" data-category="planetary">
+                <div>
+                    <div class="card-top">
+                        <span class="category-tag tag-planetary"><i class="fa-solid fa-globe"></i> Planetary</span>
+                        <span class="date-tag"><i class="fa-regular fa-calendar"></i> July 2026</span>
+                    </div>
+                    <h3 class="card-title">Tianwen-2 Reaches Near-Earth Asteroid Kamoʻoalewa</h3>
+                    <p class="card-summary">China's CNSA Tianwen-2 spacecraft has successfully completed its billion-kilometer journey to rendezvous with asteroid Kamoʻoalewa for sample collection.</p>
+                    <div class="card-highlights">
+                        <ul>
+                            <li>Target: Earth quasi-satellite (469219 Kamoʻoalewa)</li>
+                            <li>Mission objective: Deep-space sample return</li>
+                            <li>Simultaneous JAXA Hayabusa2 flyby of Torifune</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span class="source-badge"><i class="fa-solid fa-circle-nodes"></i> CNSA Mission Control</span>
+                    <button class="action-link" onclick="alert('Tianwen-2 is currently orbiting Kamoʻoalewa to collect primitive material from the early Solar System before embarking on a comet rendezvous.')">Details <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="news-card" data-category="planetary">
+                <div>
+                    <div class="card-top">
+                        <span class="category-tag tag-planetary"><i class="fa-solid fa-rocket"></i> Mars Mission</span>
+                        <span class="date-tag"><i class="fa-regular fa-calendar"></i> July 14, 2026</span>
+                    </div>
+                    <h3 class="card-title">NASA's Perseverance Rover Completes Mars Marathon</h3>
+                    <p class="card-summary">Perseverance has reached an incredible milestone on the Red Planet, completing the equivalent of a full marathon by driving 26.2 miles (42.195 km).</p>
+                    <div class="card-highlights">
+                        <ul>
+                            <li>Total distance: 42.195 km across Jezero Crater</li>
+                            <li>Duration: 5 years and 4 months of surface operations</li>
+                            <li>Major find: Extensive organic macromolecular carbon</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span class="source-badge"><i class="fa-solid fa-circle-nodes"></i> NASA JPL</span>
+                    <button class="action-link" onclick="alert('Perseverance achieved this milestone while sampling ancient lakebed sediments in Jezero Crater, yielding key clues about prebiotic chemistry on early Mars.')">Details <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="news-card" data-category="jwst">
+                <div>
+                    <div class="card-top">
+                        <span class="category-tag tag-jwst"><i class="fa-solid fa-telescope"></i> Deep Space</span>
+                        <span class="date-tag"><i class="fa-regular fa-calendar"></i> July 15, 2026</span>
+                    </div>
+                    <h3 class="card-title">JWST Uncovers Giant Exoplanet Beta Pictoris d</h3>
+                    <p class="card-summary">Using NIRSpec integral field spectroscopy, NASA's James Webb Space Telescope has discovered and mapped a brand new giant exoplanet orbiting Beta Pictoris.</p>
+                    <div class="card-highlights">
+                        <ul>
+                            <li>New discovery: Beta Pictoris d exoplanet</li>
+                            <li>Instrument: JWST NIRSpec IFU</li>
+                            <li>Additional study: Atmospheric analysis of 55 Cancri e</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span class="source-badge"><i class="fa-solid fa-circle-nodes"></i> NASA / ESA / CSA</span>
+                    <button class="action-link" onclick="alert('Beta Pictoris d is 100 times fainter than Beta Pictoris b, showcasing JWST unprecedented high-contrast imaging and chemical mapping capabilities.')">Details <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="news-card" data-category="jwst">
+                <div>
+                    <div class="card-top">
+                        <span class="category-tag tag-jwst"><i class="fa-solid fa-star"></i> Astronomy</span>
+                        <span class="date-tag"><i class="fa-regular fa-calendar"></i> July 9, 2026</span>
+                    </div>
+                    <h3 class="card-title">Euclid & Hubble Detect 31 Ancient Quasars</h3>
+                    <p class="card-summary">Astronomers using ESA's Euclid telescope and Hubble have uncovered 31 of the oldest known quasars shining from when the universe was only 670M years old.</p>
+                    <div class="card-highlights">
+                        <ul>
+                            <li>Cosmic age: 670 to 800 million years post-Big Bang</li>
+                            <li>Discovery: 4 hidden white dwarf stars near Earth</li>
+                            <li>Enhanced deep sky mapping</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span class="source-badge"><i class="fa-solid fa-circle-nodes"></i> ESA Euclid Consortium</span>
+                    <button class="action-link" onclick="alert('These primordial quasars provide crucial windows into how supermassive black holes grew so rapidly in the early universe.')">Details <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="news-card" data-category="spaceflight">
+                <div>
+                    <div class="card-top">
+                        <span class="category-tag tag-spaceflight"><i class="fa-solid fa-satellite"></i> Spaceflight</span>
+                        <span class="date-tag"><i class="fa-regular fa-calendar"></i> July 3, 2026</span>
+                    </div>
+                    <h3 class="card-title">Swift Observatory Rescue & Final Pegasus XL Launch</h3>
+                    <p class="card-summary">NASA and Katalyst Space Technologies successfully launched a rescue mission to save the Neil Gehrels Swift Observatory via a Northrop Grumman Pegasus XL rocket.</p>
+                    <div class="card-highlights">
+                        <ul>
+                            <li>Mission: Boost Swift observatory to higher orbit</li>
+                            <li>Spacecraft: Katalyst LINK rescue vehicle</li>
+                            <li>Milestone: Final historical flight of Pegasus XL</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span class="source-badge"><i class="fa-solid fa-circle-nodes"></i> NASA & Katalyst Space</span>
+                    <button class="action-link" onclick="alert('This rescue mission extended the lifespan of the vital gamma-ray observatory while marking the retirement of the iconic air-launched Pegasus XL rocket system.')">Details <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="news-card" data-category="spaceflight">
+                <div>
+                    <div class="card-top">
+                        <span class="category-tag tag-spaceflight"><i class="fa-solid fa-triangle-exclamation"></i> Space Debris</span>
+                        <span class="date-tag"><i class="fa-regular fa-calendar"></i> July 20, 2026</span>
+                    </div>
+                    <h3 class="card-title">Unplanned SpaceX Rocket Component Moon Impact Alert</h3>
+                    <p class="card-summary">NASA and astronomical tracking teams confirm an upper-stage Falcon 9 rocket component from a past lunar mission is projected to impact the Moon on August 5, 2026.</p>
+                    <div class="card-highlights">
+                        <ul>
+                            <li>Predicted impact date: August 5, 2026</li>
+                            <li>Debris: ~4-tonne upper stage traveling at 2+ km/s</li>
+                            <li>Status: Non-hazardous, monitored by SSERVI</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span class="source-badge"><i class="fa-solid fa-circle-nodes"></i> NASA SSERVI / Project Pluto</span>
+                    <button class="action-link" onclick="alert('Astronomer Bill Gray calculated the trajectory. The impact near the lunar limb will generate a dust cloud evaluated by planetary researchers.')">Details <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Card 7 -->
+            <div class="news-card" data-category="moon">
+                <div>
+                    <div class="card-top">
+                        <span class="category-tag tag-moon"><i class="fa-solid fa-moon"></i> Lunar Exploration</span>
+                        <span class="date-tag"><i class="fa-regular fa-calendar"></i> July 15, 2026</span>
+                    </div>
+                    <h3 class="card-title">NASA Selects 41 Technologies for Moon & Mars</h3>
+                    <p class="card-summary">NASA has chosen 41 commercial technology projects to tackle critical challenges for Artemis lunar outposts and future crewed missions to Mars.</p>
+                    <div class="card-highlights">
+                        <ul>
+                            <li>Focus areas: Lunar dust mitigation & power systems</li>
+                            <li>Artemis II preparation: Crewed lunar flyby readiness</li>
+                            <li>Commercial aerospace collaboration</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span class="source-badge"><i class="fa-solid fa-circle-nodes"></i> NASA STMD</span>
+                    <button class="action-link" onclick="alert('These awarded technologies aim to establish sustainable infrastructure on the lunar south pole in support of upcoming Artemis landings.')">Details <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="no-results" id="noResults">
+            <i class="fa-solid fa-satellite-dish"></i>
+            <h3>No space updates found</h3>
+            <p>Try searching for a different keyword or category.</p>
+        </div>
+
+        <footer>
+            <p>Space Intelligence Dashboard • Compiled for <span>Arena AI Agent Mode</span> • Data refreshed July 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        // Filtering & Search Functionality
+        const filterBtns = document.querySelectorAll('.tab-btn');
+        const cards = document.querySelectorAll('.news-card');
+        const searchInput = document.getElementById('searchInput');
+        const noResults = document.getElementById('noResults');
+
+        let currentCategory = 'all';
+
+        function filterCards() {
+            const query = searchInput.value.toLowerCase().trim();
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const category = card.getAttribute('data-category');
+                const title = card.querySelector('.card-title').textContent.toLowerCase();
+                const summary = card.querySelector('.card-summary').textContent.toLowerCase();
+                
+                const matchesCategory = (currentCategory === 'all' || category === currentCategory);
+                const matchesSearch = (title.includes(query) || summary.includes(query));
+
+                if (matchesCategory && matchesSearch) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            if (visibleCount === 0) {
+                noResults.style.display = 'block';
+            } else {
+                noResults.style.display = 'none';
+            }
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentCategory = btn.getAttribute('data-filter');
+                filterCards();
+            });
+        });
+
+        searchInput.addEventListener('input', filterCards);
+    </script>
+</body>
+</html>
