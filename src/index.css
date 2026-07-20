@@ -1,0 +1,428 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;800&display=swap');
+
+:root {
+  --nasa-red: #fc3d21;
+  --nasa-blue: #0b3d91;
+  --nasa-dark: #030a18;
+  --nasa-ink: #0f1b2e;
+  --nasa-card: rgba(255,255,255,0.04);
+  --text-glow: rgba(255,255,255,0.9);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: radial-gradient(ellipse at top, #0b1b33 0%, #030a18 100%);
+  color: #e8eef5;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+::selection { background: rgba(252,61,33,0.25); color: #fff; }
+
+/* Stars background layer */
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.35), transparent),
+    radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.2), transparent),
+    radial-gradient(2px 2px at 90px 40px, rgba(255,255,255,0.3), transparent),
+    radial-gradient(2px 2px at 160px 120px, rgba(255,255,255,0.15), transparent),
+    radial-gradient(2px 2px at 270px 80px, rgba(255,255,255,0.25), transparent),
+    radial-gradient(2px 2px at 350px 200px, rgba(255,255,255,0.2), transparent),
+    radial-gradient(2px 2px at 460px 50px, rgba(255,255,255,0.3), transparent),
+    radial-gradient(2px 2px at 550px 180px, rgba(255,255,255,0.15), transparent),
+    radial-gradient(2px 2px at 680px 90px, rgba(255,255,255,0.25), transparent),
+    radial-gradient(2px 2px at 820px 160px, rgba(255,255,255,0.2), transparent),
+    radial-gradient(2px 2px at 950px 40px, rgba(255,255,255,0.3), transparent),
+    radial-gradient(2px 2px at 1050px 220px, rgba(255,255,255,0.15), transparent); 
+  background-repeat: repeat;
+  background-size: 1100px 260px;
+  opacity: 0.7;
+}
+
+/* Layout */
+.site-wrap { position: relative; z-index: 1; }
+
+/* Navbar */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(3,10,24,0.75);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo-link {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: 1.5rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+.logo-link span { color: var(--nasa-red); }
+
+.nav-links { display: flex; gap: 2rem; }
+
+.nav-links a {
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--nasa-red);
+  transition: width 0.25s ease;
+}
+
+.nav-links a:hover { color: #fff; }
+.nav-links a:hover::after { width: 100%; }
+
+/* Hero */
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 6rem 2rem;
+}
+
+.hero-image {
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1465101162946-4377e57745c3?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+  opacity: 0.35;
+  z-index: 0;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(3,10,24,0.55) 0%, rgba(3,10,24,0.85) 70%, rgba(3,10,24,1) 100%);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 960px;
+  text-align: center;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.85);
+  backdrop-filter: blur(6px);
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #fff;
+  text-shadow: 0 0 80px rgba(11,61,145,0.35);
+}
+
+.hero h1 .accent { color: var(--nasa-red); text-shadow: 0 0 60px rgba(252,61,33,0.35); }
+
+.hero-sub {
+  margin-top: 1.25rem;
+  font-size: 1.15rem;
+  color: rgba(255,255,255,0.75);
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.7;
+}
+
+.hero-cta {
+  margin-top: 2.5rem;
+  display: inline-flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn-primary {
+  background: var(--nasa-red);
+  color: #fff;
+  padding: 0.85rem 1.8rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  box-shadow: 0 0 30px rgba(252,61,33,0.35);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 45px rgba(252,61,33,0.55); }
+
+.btn-outline {
+  background: transparent;
+  color: #fff;
+  padding: 0.85rem 1.8rem;
+  border: 1.5px solid rgba(255,255,255,0.25);
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-outline:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.5); }
+
+/* Sections */
+.section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 5rem 1.5rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 2.5rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.section-header h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.9rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.section-header .line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.08), transparent);
+  min-width: 60px;
+}
+
+/* News cards */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.5rem;
+}
+
+.news-card {
+  background: var(--nasa-card);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  position: relative;
+}
+
+.news-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.12); }
+
+.news-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(30%) contrast(110%);
+  transition: filter 0.3s ease;
+}
+
+.news-card:hover img { filter: grayscale(0%) contrast(105%); }
+
+.news-card-body { padding: 1.25rem 1.25rem 1.5rem; }
+
+.news-card-body .tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--nasa-red);
+  margin-bottom: 0.5rem;
+}
+
+.news-card-body h3 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  margin-bottom: 0.6rem;
+  color: #fff;
+}
+
+.news-card-body .date {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.04em;
+  margin-bottom: 0.75rem;
+}
+
+.news-card-body p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 1rem;
+}
+
+.read-more {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--nasa-red);
+  padding-bottom: 2px;
+  transition: color 0.2s;
+}
+
+.read-more:hover { color: var(--nasa-red); }
+
+/* Featured hero card on home */
+.featured {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  min-height: 420px;
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 5rem;
+}
+
+.featured img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0.6;
+}
+
+.featured .featured-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(3,10,24,0.9) 0%, rgba(3,10,24,0.2) 60%, rgba(3,10,24,0.5) 100%);
+  z-index: 1;
+}
+
+.featured-content {
+  position: relative;
+  z-index: 2;
+  padding: 3rem;
+  max-width: 720px;
+}
+
+.featured-content .label {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  font-size: 0.8rem;
+  color: var(--nasa-red);
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.featured-content h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(1.6rem, 4.5vw, 2.6rem);
+  line-height: 1.1;
+  font-weight: 900;
+  margin-bottom: 1rem;
+}
+
+.featured-content p {
+  color: rgba(255,255,255,0.8);
+  line-height: 1.7;
+  font-size: 1.05rem;
+}
+
+/* News page */
+.page-header {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 6rem 1.5rem 3rem;
+  text-align: center;
+}
+
+.page-header h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(2.5rem, 5.5vw, 4rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+.page-header p {
+  margin-top: 0.75rem;
+  color: rgba(255,255,255,0.6);
+  font-size: 1.05rem;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  color: rgba(255,255,255,0.35);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .nav-inner { padding: 1rem; }
+  .nav-links { gap: 1rem; }
+  .hero { min-height: 85vh; padding: 4rem 1rem; }
+  .section { padding: 3rem 1rem; }
+  .featured-content { padding: 1.5rem; }
+  .news-grid { grid-template-columns: 1fr; }
+}
