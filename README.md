@@ -11,11 +11,26 @@ A NASA news & data portal built with Vite + React + TypeScript, powered by NASA'
   - EPIC full-disc Earth imagery
   - NeoWs near-Earth asteroids
   - DONKI space-weather alerts
+  - JPL Fireball meteor impact reports
+  - Sentry asteroid impact risk assessment
+  - TLE satellite tracking (ISS, Starlink, etc.)
+  - GIBS global satellite imagery snapshot
 
 ## NASA APIs
 
-- 📚 **Full API catalog (20+ endpoints):** [`docs/NASA_APIS.md`](docs/NASA_APIS.md)
+- 📚 **Full API catalog (37+ endpoints):** [`docs/NASA_APIS.md`](docs/NASA_APIS.md)
+- 🔍 **Complete audit & feature map:** [`docs/API_AUDIT.md`](docs/API_AUDIT.md)
 - 🧩 **Typed client for all of them:** [`src/services/nasaApi.ts`](src/services/nasaApi.ts)
+
+### Available API categories
+- 🌌 **Planetary:** APOD, NeoWs, EPIC, Mars Rover Photos, Horizons, SBDB, Sentry, Scout, NHATS, Fireballs, Close Approaches, JD Converter
+- 🌍 **Earth & Climate:** GIBS, EONET, POWER, FIRMS, Earthdata CMR, AppEEARS
+- 🛰️ **Satellites:** TLE, SSCWeb, CelesTrak
+- 🔬 **Science:** NASA Image Library, Exoplanet Archive, OSDR (GeneLab), STI/NTRS publications
+- 🔧 **Technology:** TechTransfer (patents, software, spinoffs), TechPort
+- 🗺️ **Mapping:** Mars/Moon/Vesta Trek WMTS tiles
+- 📰 **News:** NASA RSS feeds (breaking news, IOTD, technology, aeronautics)
+- 📊 **Data:** data.nasa.gov (25,000+ Socrata datasets)
 
 ### API key
 

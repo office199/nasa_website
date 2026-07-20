@@ -435,6 +435,7 @@ body {
   align-items: start;
 }
 .api-col { display: grid; gap: 1.5rem; }
+.api-grid > .api-card-wide { grid-column: 1 / -1; }
 @media (max-width: 900px) { .api-grid { grid-template-columns: 1fr; } }
 
 .api-card {

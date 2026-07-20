@@ -12,6 +12,8 @@ const NASA_BASE = 'https://api.nasa.gov';
 const IMAGES_BASE = 'https://images-api.nasa.gov';
 const EONET_BASE = 'https://eonet.gsfc.nasa.gov/api/v3';
 const SSD_BASE = 'https://ssd-api.jpl.nasa.gov';
+const TLE_BASE = 'https://tle.ivanstanojevic.me/api';
+const NTRS_BASE = 'https://ntrs.nasa.gov/api';
 
 export const NASA_API_KEY: string =
   (import.meta.env.VITE_NASA_API_KEY as string | undefined)?.trim() || 'DEMO_KEY';
@@ -361,6 +363,80 @@ export function getFireballs(
   return apiFetch(`${SSD_BASE}/fireball.api${qs({ limit, sort: '-date' })}`);
 }
 
+/** Sentry impact-risk assessment data. */
+export function getSentry(): Promise<{
+  count: string;
+  fields: string[];
+  sigmas: string[];
+  data: string[][];
+}> {
+  return apiFetch(`${SSD_BASE}/sentry.api`);
+}
+
+/** NEOCP Scout data (near-real-time impact assessment for recent detections). */
+export function getScout(): Promise<{
+  count: string;
+  fields: string[];
+  data: string[][];
+}> {
+  return apiFetch(`${SSD_BASE}/scout.api`);
+}
+
+/**
+ * Horizons ephemerides for planets, moons, asteroids, comets, spacecraft.
+ * Returns text-based ephemeris table. Set format='json' for structured data.
+ * Base URL: https://ssd.jpl.nasa.gov/api/horizons.api
+ */
+export function getHorizons(opts: {
+  command?: string; // e.g. "499" for Mars, "301" for Moon, "C/2023 A3" for a comet
+  center?: string; // e.g. "500@399" (Earth center) or "@sun"
+  startTime?: string;
+  stopTime?: string;
+  stepSize?: string;
+  makeEphem?: boolean;
+  objData?: boolean;
+  vecTable?: number;
+} = {}): Promise<{
+  result: string;
+  signature?: { source: string; version: string };
+}> {
+  return apiFetch(
+    `https://ssd.jpl.nasa.gov/api/horizons.api${qs({
+      format: 'json',
+      COMMAND: opts.command ?? '499',
+      CENTER: opts.center ?? "500@10",
+      'START_TIME': opts.startTime ?? "'2026-01-01'",
+      'STOP_TIME': opts.stopTime ?? "'2026-12-31'",
+      'STEP_SIZE': opts.stepSize ?? '30d',
+      MAKE_EPHEM: opts.makeEphem ? 'YES' : 'NO',
+      OBJ_DATA: opts.objData !== false ? 'YES' : 'NO',
+    })}`,
+  );
+}
+
+/** Small-Body Database lookup: orbital + physical data for an asteroid or comet. */
+export function getSBDB(sstr: string): Promise<Record<string, unknown>> {
+  return apiFetch(`${SSD_BASE}/sbdb.api${qs({ sstr })}`);
+}
+
+/** NHATS — Human-accessible NEOs (potential targets for crewed missions). */
+export function getNHATS(): Promise<{
+  count: string;
+  fields: string[];
+  data: string[][];
+}> {
+  return apiFetch(`${SSD_BASE}/nhats.api${qs({ body: 'Earth' })}`);
+}
+
+/** Julian Day date/time converter. */
+export function getJDConverter(opts: {
+  calType?: string;
+  format?: string;
+  cal?: string;
+} = {}): Promise<Record<string, unknown>> {
+  return apiFetch(`${SSD_BASE}/jd_converter.api${qs(opts)}`);
+}
+
 /* ------------------------------------------------------ TechTransfer */
 
 export interface TechTransferItem {
@@ -436,6 +512,147 @@ export function getMarsRoverPhotos(
       camera: opts.camera,
       page: opts.page,
     })}`,
+  );
+}
+
+/* ------------------------------------------------------------------ TLE */
+
+export interface TLEEntry {
+  id: string;
+  name: string;
+  intlDes: string;
+  launchYear: string;
+  launchNum: string;
+  launchPiece: string;
+  hasSgp4Props?: boolean;
+  meanMotion: number;
+  eccentricity: number;
+  inclination: number;
+  raOfAscNode: number;
+  argOfPericenter: number;
+  meanAnomaly: number;
+  revAtEpoch: number;
+  bstar: number;
+  epoch: string;
+  tleLine1: string;
+  tleLine2: string;
+}
+
+/**
+ * Two-Line Element set data for earth-orbiting objects (satellites, ISS, etc.).
+ * Updated daily from CelesTrak. No key required.
+ */
+export function getTLE(
+  opts: { search?: string; id?: number | string } = {},
+): Promise<TLEEntry | TLEEntry[]> {
+  if (opts.id !== undefined) {
+    return apiFetch(`${TLE_BASE}/tle/${opts.id}`);
+  }
+  return apiFetch(`${TLE_BASE}/tle${qs({ search: opts.search })}`);
+}
+
+/* --------------------------------------------------------- Mars/Moon Trek WMTS */
+
+export type TrekBody = 'mars' | 'moon' | 'vesta';
+
+/**
+ * Build a WMTS tile URL for Mars, Moon, or Vesta Trek imagery layers.
+ * Use with Leaflet, OpenLayers, or any WMTS-capable map library.
+ * Browse layers at https://trek.nasa.gov/
+ */
+export function trekTileUrl(opts: {
+  body?: TrekBody;
+  layer: string;
+  z?: number;
+  y?: number;
+  x?: number;
+  format?: 'jpg' | 'png';
+} = { body: 'mars', layer: '', z: 0, y: 0, x: 0, format: 'jpg' }): string {
+  const body = opts.body ?? 'mars';
+  const z = opts.z ?? 0;
+  const y = opts.y ?? 0;
+  const x = opts.x ?? 0;
+  const fmt = opts.format ?? 'jpg';
+  return `https://api.nasa.gov/${body}-wmts/catalog/${opts.layer}/1.0.0/default/default028mm/${z}/${y}/${x}.${fmt}`;
+}
+
+/** Known popular Trek layers for quick use. */
+export const TREK_LAYERS: Record<TrekBody, { name: string; id: string }[]> = {
+  mars: [
+    { name: 'THEMIS IR Day', id: 'Mars_MO_THEMIS-IR-Day_mosaic_global_100m_v12_clon0_ly' },
+    { name: 'THEMIS IR Night', id: 'Mars_MO_THEMIS-IR-Night_mosaic_global_100m_v12_clon0_ly' },
+    { name: 'Viking MDIM 2.1', id: 'Mars_VO_Viking_mdim21_color_mosaic_global_232m_clon0_ly' },
+    { name: 'HRSC Color', id: 'Mars_MO_HRSC_color_mosaic_global_75m_v3_clon0_ly' },
+  ],
+  moon: [
+    { name: 'LROC WAC Global', id: 'Moon_LM_LROC-WAC-GLOBAL_mosaic_global_100m_v2_clon0_ly' },
+    { name: 'LOLA Slope', id: 'Moon_LM_LOLA_slope_global_118m_v2_clon0_ly' },
+  ],
+  vesta: [
+    { name: 'HAMO global mosaic', id: 'Vesta_DA_HAMO_mosaic_global_60m_clon0_ly' },
+  ],
+};
+
+/* ---------------------------------------------------- NASA STI / NTRS */
+
+export interface NTRSCitation {
+  id: string;
+  title: string;
+  authorAffiliation?: unknown;
+  publication?: string;
+  publicationDate?: string;
+  abstract?: string;
+  url?: string;
+  pdfUrl?: string;
+  center?: string;
+  [k: string]: unknown;
+}
+
+/**
+ * Search NASA's Scientific & Technical Information (STI) repository.
+ * 600,000+ publications: reports, papers, patents, videos.
+ * No key required. CORS-enabled.
+ */
+export function searchNTRS(query: {
+  q?: string;
+  author?: string;
+  keyword?: string;
+  center?: string;
+  category?: string;
+  page?: number;
+  pageSize?: number;
+}): Promise<{ count: number; results: NTRSCitation[] }> {
+  return fetch(`${NTRS_BASE}/citations/search`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      query: query.q ?? '',
+      author: query.author,
+      keyword: query.keyword,
+      center: query.center,
+      category: query.category,
+      page: query.page ?? 0,
+      size: query.pageSize ?? 25,
+    }),
+  })
+    .then((r) => {
+      if (!r.ok) throw new Error(`NTRS error ${r.status}`);
+      return r.json();
+    })
+    .then((d) => ({ count: d.count ?? 0, results: d.results ?? [] }));
+}
+
+/** Get a single NTRS citation by ID. */
+export function getNTRSCitation(id: string): Promise<NTRSCitation> {
+  return apiFetch(`${NTRS_BASE}/citations/${id}`);
+}
+
+/* ------------------------------------------------------ TechTransfer Spinoff */
+
+/** Search NASA Spinoff technologies (commercialized from space program). */
+export function getSpinoff(keyword = 'water'): Promise<{ results: [string, ...unknown[]][] }> {
+  return apiFetch(
+    `${NASA_BASE}/techtransfer/spinoff/${encodeURIComponent(keyword)}${withKey()}`,
   );
 }
 

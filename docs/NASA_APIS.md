@@ -178,5 +178,38 @@ Docs: <https://sscweb.gsfc.nasa.gov/WebServices/REST/json/>
 | Exoplanet database page | Exoplanet Archive TAP |
 | Launch/mission research | TechPort, OSDR |
 
+### 13. TLE — Two-Line Element sets (satellite tracking)
+`GET https://tle.ivanstanojevic.me/api/tle?search={name}`
+`GET https://tle.ivanstanojevic.me/api/tle/{satellite_number}`
+
+Lists orbital parameters for all earth-orbiting objects. Updated daily from CelesTrak.
+No key required. CORS-enabled. Useful for satellite-tracking pages.
+
+### 14. Vesta / Moon / Mars Trek WMTS — Planetary map tiles
+WMTS tiles for high-res imagery of Mars, Moon, and asteroid Vesta.
+- Mars: `https://api.nasa.gov/mars-wmts/catalog/{layer}/1.0.0/default/default028mm/{z}/{y}/{x}.jpg`
+- Moon: `https://api.nasa.gov/moon-wmts/catalog/{layer}/...`
+- Vesta: `https://api.nasa.gov/vesta-wmts/catalog/{layer}/...`
+
+Consumable by Leaflet, OpenLayers, ArcGIS, QGIS. No key required.
+Browseable at <https://trek.nasa.gov/>.
+
+### 15. NASA STI / NTRS — Scientific & Technical Information
+`POST https://ntrs.nasa.gov/api/citations/search` (JSON body)
+`GET https://ntrs.nasa.gov/api/citations/{id}`
+`GET https://ntrs.nasa.gov/api/citations/{id}/downloads`
+
+600,000+ NASA publications: research reports, conference papers, journal articles,
+patents, images, videos. Free, no key required. CORS-enabled.
+Docs: <https://sti.nasa.gov/docs/STI_Open_API_Documentation_20210426.pdf>
+
+### 16. NASA Spinoff — Technologies that came to Earth from space
+`GET https://api.nasa.gov/techtransfer/spinoff/?{keyword}`
+
+Database of NASA technologies that have been commercialized for everyday use.
+Requires api_key. Part of TechTransfer.
+
+---
+
 A ready-to-use typed client for the most useful of these lives in
 `src/services/nasaApi.ts`, and a live demo page at the `/explore` route.
